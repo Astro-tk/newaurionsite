@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<!--
+  Bio links page: aurioncreative.com/links (the link for every social bio).
+  Standalone page: it has no shared header or footer, so scripts/check_partials.py skips it
+  (see data-standalone-page on <body>).
+
+  To change a link: edit its <a> below. Keep data-link short and stable (letters, numbers, -),
+  because Aurion Desk counts clicks by it. data-label is the name Desk shows.
+
+  Counting: views and clicks go to Aurion Desk (desk.aurioncreative.com/api/ingest/event).
+  No cookies, no local storage, nothing personal; nothing at all is sent when the browser
+  asks not to be tracked (Do Not Track or Global Privacy Control).
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurion Creative | Links</title>
+  <meta name="description" content="Aurion Creative, an engineering-led software studio in Pretoria. Book a Workflow Audit, see our products, or reach us on WhatsApp.">
+  <link rel="canonical" href="https://aurioncreative.com/links">
+  <meta name="theme-color" content="#1F2A2E">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aurion Creative | Engineering meets software">
+  <meta property="og:description" content="Engineering-led software studio. Book a Workflow Audit, see Project Command and BeeLevel, or message us on WhatsApp.">
+  <meta property="og:url" content="https://aurioncreative.com/links">
+  <meta property="og:image" content="https://aurioncreative.com/assets/images/logos/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logos/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #1f2a2e;
+      --panel: #233136;
+      --panel-2: #2a3a40;
+      --line: #3b4d54;
+      --ink: #eef3f1;
+      --ink-2: #b9c6c3;
+      --ink-3: #85968f;
+      --lime: #c1ff72;
+      --lime-deep: #9fd85a;
+      --pixel: "Press Start 2P", ui-monospace, monospace;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--canvas); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1.5;
+      /* Blueprint grid: engineering paper under a terminal. */
+      background-color: var(--canvas);
+      background-image:
+        linear-gradient(rgba(193, 255, 114, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(193, 255, 114, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% -10%, rgba(193, 255, 114, 0.10), transparent 60%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
+    }
+    /* CRT scanlines and a soft vignette, over everything but never catching clicks. */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+      z-index: 10;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+    .wrap { max-width: 460px; margin: 0 auto; padding: 28px 16px 40px; position: relative; z-index: 1; }
+
+    /* Terminal window */
+    .window {
+      border: 2px solid var(--lime);
+      background: rgba(35, 49, 54, 0.92);
+      box-shadow: 6px 6px 0 0 #0f1618, 0 0 40px rgba(193, 255, 114, 0.08);
+    }
+    .titlebar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--lime);
+      background: var(--panel-2);
+      font-family: var(--pixel); font-size: 9px; letter-spacing: 1px; color: var(--ink-2);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; display: block; border: 2px solid var(--lime); }
+    .dots i:first-child { background: var(--lime); }
+    .titlebar span { margin-left: auto; }
+
+    .screen { padding: 22px 18px 18px; }
+    .boot { margin: 0 0 18px; font-size: 12px; color: var(--ink-3); }
+    .boot b { color: var(--lime); font-weight: 600; }
+
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    /* The Aurion icon, in a lime tile with the same hard shadow as the buttons. */
+    .mark {
+      width: 64px; height: 64px; flex: none;
+      background: var(--lime);
+      border: 2px solid var(--lime);
+      box-shadow: 4px 4px 0 0 #0f1618;
+    }
+    .mark img { display: block; width: 100%; height: 100%; }
+    h1 {
+      margin: 0;
+      font-family: var(--pixel); font-weight: 400; font-size: 20px; line-height: 1.3; letter-spacing: 1px;
+      color: var(--ink);
+      text-shadow: 0 0 10px rgba(193, 255, 114, 0.35);
+    }
+    .cursor { display: inline-block; width: 0.55em; height: 0.55em; margin-left: 4px; background: var(--lime); vertical-align: baseline; animation: blink 1.1s steps(1) infinite; }
+    .descriptor { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); letter-spacing: 0.5px; text-transform: uppercase; }
+    .line { margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: var(--lime); }
+    .intro { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
+    .intro::before { content: "> "; color: var(--lime); }
+
+    /* Ticker */
+    .ticker { overflow: hidden; border: 2px dashed var(--line); margin: 0 0 20px; background: rgba(0, 0, 0, 0.18); }
+    .ticker p { margin: 0; padding: 8px 0; white-space: nowrap; font-family: var(--pixel); font-size: 9px; letter-spacing: 1px; color: var(--lime); animation: scroll 18s linear infinite; }
+    .ticker p span { padding-right: 48px; }
+
+    /* Buttons */
+    .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .btn {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+      min-height: 60px; padding: 12px 14px;
+      text-decoration: none;
+      background: var(--panel);
+      border: 2px solid var(--ink-2);
+      box-shadow: 4px 4px 0 0 var(--lime);
+      transition: transform 80ms steps(2), box-shadow 80ms steps(2), background 80ms;
+    }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--lime); background: var(--panel-2); }
+    .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 0 var(--lime); }
+    .idx { font-family: var(--pixel); font-size: 10px; color: var(--lime); }
+    .txt strong { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .txt small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+    .arrow { font-family: var(--pixel); font-size: 12px; color: var(--ink-2); }
+    .btn:hover .arrow { color: var(--lime); }
+
+    .btn.primary { background: var(--lime); border-color: var(--lime); box-shadow: 4px 4px 0 0 #0f1618; }
+    .btn.primary:hover { background: var(--lime-deep); box-shadow: 2px 2px 0 0 #0f1618; }
+    .btn.primary .idx, .btn.primary .arrow, .btn.primary .txt strong { color: var(--canvas); }
+    .btn.primary .txt small { color: #3a4a2a; }
+
+    .section-label { margin: 22px 0 10px; font-family: var(--pixel); font-size: 9px; letter-spacing: 1px; color: var(--ink-3); }
+
+    /* Social keys: chunky keyboard keys, no icon library */
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; list-style: none; padding: 0; margin: 0; }
+    .key {
+      display: grid; place-items: center; gap: 4px; padding: 10px 4px 8px;
+      text-decoration: none; text-align: center;
+      background: var(--panel-2);
+      border: 2px solid var(--line);
+      border-bottom-width: 5px;
+      transition: transform 80ms steps(2), border-color 80ms;
+    }
+    .key:hover { border-color: var(--lime); }
+    .key:active { transform: translateY(3px); border-bottom-width: 2px; }
+    .key b { font-family: var(--pixel); font-size: 12px; font-weight: 400; color: var(--lime); }
+    .key span { font-size: 11px; color: var(--ink-2); }
+
+    /* Status bar */
+    .status {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px;
+      margin-top: 22px; padding: 8px 10px;
+      border-top: 2px solid var(--lime);
+      background: var(--panel-2);
+      font-size: 11px; color: var(--ink-3);
+    }
+    .status .ok { color: var(--lime); }
+    .status .ok::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--lime); animation: blink 2.2s steps(1) infinite; }
+    .fine { margin: 14px 2px 0; font-size: 11px; color: var(--ink-3); text-align: center; }
+    .fine a { color: var(--ink-2); }
+
+    /* Book a Workflow Audit: the lime button folds open into the enquiry form. */
+    .audit > summary { list-style: none; cursor: pointer; }
+    .audit > summary::-webkit-details-marker { display: none; }
+    /* Open: the pixel ">" becomes a pixel "v" (rotating the glyph blurs it). */
+    .audit[open] .arrow { font-size: 0; }
+    .audit[open] .arrow::before { content: "v"; font-size: 12px; }
+    .audit[open] > summary.btn.primary { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 #0f1618; }
+    .panel {
+      margin-top: 10px; padding: 14px 14px 16px;
+      background: var(--panel-2);
+      border: 2px solid var(--lime);
+      box-shadow: 4px 4px 0 0 #0f1618;
+    }
+    .meter { display: none; }
+    .stepped .meter { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-family: var(--pixel); font-size: 8px; letter-spacing: 1px; color: var(--ink-3); }
+    .meter i { width: 14px; height: 6px; display: block; border: 1px solid var(--lime); }
+    .meter i.on { background: var(--lime); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--ink-2); }
+    .field label em { font-style: normal; color: var(--ink-3); }
+    .input {
+      display: block; width: 100%; min-height: 44px; padding: 10px 12px;
+      font: 16px/1.4 var(--mono); /* 16px stops phones zooming in */
+      color: var(--ink); background: #172125;
+      border: 2px solid var(--line); border-radius: 0;
+      -webkit-appearance: none; appearance: none;
+    }
+    .input::placeholder { color: #6d7d78; }
+    .input:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 2px rgba(193, 255, 114, 0.2); }
+    select.input {
+      background-image: linear-gradient(45deg, transparent 50%, var(--lime) 50%), linear-gradient(135deg, var(--lime) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px; background-repeat: no-repeat; padding-right: 34px;
+    }
+    textarea.input { min-height: 84px; resize: vertical; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 14px; font-size: 13px; color: var(--ink-2); }
+    .check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--lime); }
+    .send {
+      width: 100%; min-height: 52px; cursor: pointer;
+      font-family: var(--pixel); font-size: 11px; letter-spacing: 1px;
+      color: var(--canvas); background: var(--lime);
+      border: 2px solid var(--lime); box-shadow: 4px 4px 0 0 #0f1618;
+      transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+    }
+    .send:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 #0f1618; }
+    .send:disabled { opacity: 0.6; cursor: progress; }
+    .note { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+    .error { margin: 10px 0 0; font-size: 13px; color: #ff9d8a; }
+    .error a { color: inherit; }
+    .done h2 { margin: 0 0 6px; font-family: var(--pixel); font-weight: 400; font-size: 12px; line-height: 1.6; color: var(--lime); }
+    .done p { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+    .done a { color: var(--lime); }
+    /* With JavaScript, later fields wait until the earlier ones are filled in. */
+    .stepped .waiting { display: none; }
+    .stepped .reveal { animation: reveal 220ms steps(4); }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor, .status .ok::before { animation: none; }
+      .ticker p { animation: none; white-space: normal; padding: 8px 10px; }
+      .ticker p span:nth-child(n + 2) { display: none; }
+      .btn, .key, .send { transition: none; }
+      .stepped .reveal { animation: none; }
+    }
+    @media (max-width: 360px) {
+      h1 { font-size: 16px; }
+      .mark { width: 52px; height: 52px; }
+      .keys { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-standalone-page>
+  <main class="wrap">
+    <div class="window">
+      <div class="titlebar" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        AURION_LINKS.SYS
+        <span>v1.0</span>
+      </div>
+
+      <div class="screen">
+        <p class="boot" aria-hidden="true">C:\AURION&gt; load links ... <b>OK</b></p>
+
+        <div class="brand">
+          <div class="mark"><img src="assets/images/logos/aurion-icon.png" width="64" height="64" alt="Aurion Creative icon"></div>
+          <div>
+            <h1>Aurion<span class="cursor" aria-hidden="true"></span></h1>
+            <p class="descriptor">Engineering-led software studio</p>
+          </div>
+        </div>
+
+        <p class="line">Engineering meets software.</p>
+        <p class="intro">We design, build and run automation and custom platforms for technical businesses, tested on real work before they go live.</p>
+
+        <div class="ticker" role="note" aria-label="Founding Office: 40% off setup, three places, until 31 Mar 2027">
+          <p aria-hidden="true"><span>FOUNDING OFFICE: 40% OFF SETUP. THREE PLACES. CLOSES 31 MAR 2027.</span><span>FOUNDING OFFICE: 40% OFF SETUP. THREE PLACES. CLOSES 31 MAR 2027.</span></p>
+        </div>
+
+        <ul class="links">
+          <li>
+            <!--
+              The same Formspree form as the contact page (xjgqqjdo), with the same field names,
+              so every enquiry lands in the same place. A copy also goes to the Aurion Desk Inbox
+              (form id "bio") through assets/js/desk-ingest.js.
+              Without JavaScript the panel still opens and posts straight to Formspree.
+            -->
+            <details class="audit" id="audit">
+              <summary class="btn primary">
+                <span class="idx">01</span>
+                <span class="txt"><strong>Book a Workflow Audit</strong><small>60 minutes. R 3 500, credited against any build.</small></span>
+                <span class="arrow" aria-hidden="true">&gt;</span>
+              </summary>
+              <div class="panel">
+                <form id="auditForm" action="https://formspree.io/f/xjgqqjdo" method="POST">
+                  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                  <input type="hidden" name="_subject" value="New enquiry from aurioncreative.com links page">
+                  <p class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><span>0/4</span></p>
+
+                  <div class="step field" data-step="1">
+                    <label for="auditName">Your name</label>
+                    <input class="input" id="auditName" name="name" type="text" autocomplete="name" required maxlength="120">
+                  </div>
+                  <div class="step field" data-step="2">
+                    <label for="auditEmail">Email</label>
+                    <input class="input" id="auditEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="An email address like name@company.co.za">
+                  </div>
+                  <div class="step" data-step="3">
+                    <div class="field">
+                      <label for="auditService">What do you need?</label>
+                      <select class="input" id="auditService" name="service" required>
+                        <option value="Workflow Audit" selected>Workflow Audit</option>
+                        <option value="AI Website Assistant">AI Website Assistant</option>
+                        <option value="AI Enquiry Desk">AI Enquiry Desk</option>
+                        <option value="AI systems and custom software">AI systems and custom software</option>
+                        <option value="Project Command">Project Command</option>
+                        <option value="BeeLevel">BeeLevel</option>
+                        <option value="Not sure yet">Not sure yet</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="auditMessage">The work you want to take off your team</label>
+                      <textarea class="input" id="auditMessage" name="message" rows="3" required maxlength="5000" placeholder="For example: we check subcontractor BOQs by hand every week"></textarea>
+                    </div>
+                  </div>
+                  <div class="step" data-step="4">
+                    <div class="field">
+                      <label for="auditPhone">WhatsApp number <em>(optional)</em></label>
+                      <input class="input" id="auditPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40">
+                    </div>
+                    <label class="check" for="auditConsent">
+                      <input type="checkbox" id="auditConsent" name="consent" value="yes">
+                      <span>Aurion may contact me about this enquiry.</span>
+                    </label>
+                  </div>
+                  <div class="finish">
+                    <button class="send" type="submit">SEND</button>
+                    <p class="note">We reply within 24 hours, by the next working evening.</p>
+                  </div>
+                  <p class="error" id="auditError" role="alert" hidden>That did not send. Please try again, or email <a href="mailto:info@aurioncreative.com">info@aurioncreative.com</a>.</p>
+                </form>
+                <div class="done" id="auditDone" role="status" tabindex="-1" hidden>
+                  <h2>MESSAGE RECEIVED</h2>
+                  <p>Thanks, we have your message. Expect a reply within 24 hours.</p>
+                  <p><a href="https://wa.me/27655465919?text=Hi%20Aurion%20Creative%2C%20I%20just%20sent%20a%20message%20through%20your%20links%20page" target="_blank" rel="noopener">Need a faster answer? Chat with us on WhatsApp</a></p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li>
+            <a class="btn" data-link="website" data-label="Website" href="https://aurioncreative.com/">
+              <span class="idx">02</span>
+              <span class="txt"><strong>Website</strong><small>The studio, the method and our work</small></span>
+              <span class="arrow" aria-hidden="true">&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="project-command" data-label="Project Command" href="https://aurioncreative.com/project-command.html">
+              <span class="idx">03</span>
+              <span class="txt"><strong>Project Command</strong><small>BOQs, tenders and site reports for engineering and construction offices</small></span>
+              <span class="arrow" aria-hidden="true">&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="beelevel" data-label="BeeLevel" href="https://aurioncreative.com/beelevel.html">
+              <span class="idx">04</span>
+              <span class="txt"><strong>BeeLevel</strong><small>Records and evidence for enterprise and supplier development teams</small></span>
+              <span class="arrow" aria-hidden="true">&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="pricing" data-label="Pricing" href="https://aurioncreative.com/index.html#pricing">
+              <span class="idx">05</span>
+              <span class="txt"><strong>Pricing</strong><small>Every offer, in rand, no hourly rates</small></span>
+              <span class="arrow" aria-hidden="true">&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="whatsapp" data-label="WhatsApp" href="https://wa.me/27655465919?text=Hi%20Aurion%20Creative%2C%20I%20found%20you%20through%20your%20links%20page" target="_blank" rel="noopener">
+              <span class="idx">06</span>
+              <span class="txt"><strong>Message us on WhatsApp</strong><small>We reply by the next working evening</small></span>
+              <span class="arrow" aria-hidden="true">&gt;</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="section-label">FIND US</p>
+        <ul class="keys">
+          <li><a class="key" data-link="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/company/aurioncreative" target="_blank" rel="noopener"><b>IN</b><span>LinkedIn</span></a></li>
+          <li><a class="key" data-link="instagram" data-label="Instagram" href="https://www.instagram.com/aurion_creative" target="_blank" rel="noopener"><b>IG</b><span>Instagram</span></a></li>
+          <li><a class="key" data-link="email" data-label="Email" href="mailto:info@aurioncreative.com"><b>@</b><span>Email</span></a></li>
+          <li><a class="key" data-link="call" data-label="Call" href="tel:+27655465919"><b>TEL</b><span>Call</span></a></li>
+        </ul>
+      </div>
+
+      <div class="status">
+        <span class="ok">SYSTEMS ONLINE</span>
+        <span>PRETORIA, ZA</span>
+        <span>&copy; 2026 AURION CREATIVE</span>
+      </div>
+    </div>
+
+    <p class="fine">No cookies. Visits are counted without any personal data. <a href="privacy.html">Privacy notice</a></p>
+  </main>
+
+  <!-- Sends the Desk Inbox copy of the audit form, exactly as on the contact page -->
+  <script src="assets/js/desk-ingest.js"></script>
+  <script>
+    /* Counts views and clicks in Aurion Desk. Cookieless; sends nothing under Do Not Track or GPC. */
+    (function () {
+      "use strict";
+      var ENDPOINT = "https://desk.aurioncreative.com/api/ingest/event";
+      var params = new URLSearchParams(window.location.search);
+      var via = (params.get("via") || params.get("utm_source") || "").slice(0, 30);
+      var optedOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+
+      function send(event) {
+        if (optedOut) return;
+        event.page = "bio";
+        if (via) event.via = via;
+        if (document.referrer) event.ref = document.referrer.slice(0, 200);
+        var body = JSON.stringify(event);
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return;
+        } catch (e) { /* fall through */ }
+        try {
+          fetch(ENDPOINT, { method: "POST", body: body, mode: "no-cors", keepalive: true, credentials: "omit" });
+        } catch (e) { /* counting must never break the page */ }
+      }
+
+      send({ t: "view" });
+
+      var links = document.querySelectorAll("a[data-link]");
+      for (var i = 0; i < links.length; i++) {
+        (function (a) {
+          var once = false;
+          function click() {
+            if (once) return; // a click and an auxclick on the same tap count once
+            once = true;
+            setTimeout(function () { once = false; }, 800);
+            send({ t: "click", link: a.getAttribute("data-link"), label: a.getAttribute("data-label") || "" });
+          }
+          a.addEventListener("click", click);
+          a.addEventListener("auxclick", click);
+        })(links[i]);
+      }
+
+      /* ---------------- Book a Workflow Audit: fold-out form ---------------- */
+      var FORMSPREE_FORM_ID = "xjgqqjdo"; // the contact page's form: same inbox, same fields
+      var audit = document.getElementById("audit");
+      var form = document.getElementById("auditForm");
+      var done = document.getElementById("auditDone");
+      var errorBox = document.getElementById("auditError");
+      var sendBtn = form.querySelector(".send");
+      var steps = form.querySelectorAll(".step");
+      var finish = form.querySelector(".finish");
+      var meter = form.querySelectorAll(".meter i");
+      var meterText = form.querySelector(".meter span");
+      var shown = 1;       // steps on screen
+      var movedOn = false; // the visitor has finished the message and moved to the last step
+
+      // Opening the panel counts as a click on "audit" in Desk (closing does not).
+      audit.addEventListener("toggle", function () {
+        if (!audit.open) return;
+        send({ t: "click", link: "audit", label: "Book a Workflow Audit" });
+        if (shown === 1) setTimeout(function () { form.elements["name"].focus(); }, 60);
+      });
+
+      // Fields appear one step at a time as the visitor fills them in. SEND waits
+      // below the last step until everything needed is filled in and the visitor
+      // has moved past the message, so it never shows up while they are typing.
+      form.classList.add("stepped");
+      function ready(step) {
+        if (step === 1) return form.elements["name"].value.trim().length >= 2;
+        if (step === 2) return form.elements["email"].value.trim() !== "" && form.elements["email"].checkValidity();
+        if (step === 3) return form.elements["message"].value.trim().length >= 3;
+        return movedOn;
+      }
+      function reveal(el) {
+        el.classList.remove("waiting");
+        el.classList.add("reveal");
+      }
+      function update() {
+        while (shown < steps.length && ready(shown)) reveal(steps[shown++]);
+        var complete = 0;
+        while (complete < steps.length && ready(complete + 1)) complete++;
+        if (complete === steps.length && finish.classList.contains("waiting")) reveal(finish);
+        for (var m = 0; m < meter.length; m++) meter[m].classList.toggle("on", m < complete);
+        if (meterText) meterText.textContent = complete + "/" + steps.length;
+      }
+      for (var s = 1; s < steps.length; s++) steps[s].classList.add("waiting");
+      finish.classList.add("waiting");
+      form.addEventListener("input", update);
+      form.addEventListener("change", update);
+      // Moving on: leaving a finished message, or touching the phone or consent box.
+      form.addEventListener("focusout", function (e) {
+        if (e.target === form.elements["message"] && ready(3)) { movedOn = true; update(); }
+      });
+      steps[steps.length - 1].addEventListener("input", function () { movedOn = true; update(); });
+      steps[steps.length - 1].addEventListener("change", function () { movedOn = true; update(); });
+      // Enter (or Go / Next on a phone keyboard) moves to the next field until SEND is showing.
+      form.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" || e.target.tagName !== "INPUT" || !finish.classList.contains("waiting")) return;
+        e.preventDefault();
+        var fields = [].filter.call(form.querySelectorAll(".input, .check input"), function (el) {
+          return !el.closest(".waiting");
+        });
+        var next = fields[fields.indexOf(e.target) + 1];
+        if (next) next.focus();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (form.elements["_gotcha"].value) return; // bots: drop silently, as on the contact page
+        // Anything still hidden is shown before the browser points at a missing field.
+        for (var k = 0; k < steps.length; k++) steps[k].classList.remove("waiting");
+        finish.classList.remove("waiting");
+        shown = steps.length;
+        movedOn = true;
+        update();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        errorBox.hidden = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = "SENDING...";
+
+        // Background copy to the Aurion Desk Inbox (never blocks or breaks the form).
+        if (window.aurionDesk) {
+          window.aurionDesk.send(form, "bio", {
+            name: form.elements["name"].value,
+            email: form.elements["email"].value,
+            phone: form.elements["phone"].value,
+            message: "Needs: " + form.elements["service"].value + "\n\n" + form.elements["message"].value
+          });
+        }
+
+        fetch("https://formspree.io/f/" + FORMSPREE_FORM_ID, {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: new FormData(form)
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Formspree returned " + response.status);
+            send({ t: "click", link: "audit-sent", label: "Workflow Audit form sent" });
+            form.hidden = true;
+            done.hidden = false;
+            done.focus();
+          })
+          .catch(function () {
+            errorBox.hidden = false;
+            sendBtn.disabled = false;
+            sendBtn.textContent = "SEND";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

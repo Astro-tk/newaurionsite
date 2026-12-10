@@ -36,6 +36,7 @@ GitHub Pages redeploys from `main` within a couple of minutes either way.
 | `work-glc-website.html`, `work-career-guide-chatbot.html`, `work-horizon-estates.html`, `work-aurion-assistant.html` | Case studies |
 | `about-us.html`, `contact.html` | Studio story and method; contact form |
 | `blog.html`, `blog-detail-1..3.html` | Resources |
+| `links.html` | Bio links page for every social profile, at **aurioncreative.com/links** (GitHub Pages serves it without .html). Retro terminal design, standalone (no shared header or footer). Views and clicks are counted, cookieless, in Aurion Desk > Bio links. Use one link per platform: `?via=ig`, `?via=li`, `?via=fb`, `?via=yt`, `?via=tt`, `?via=wa`, `?via=email`, `?via=qr`. Icon: `assets/images/logos/aurion-icon.png`. Full guide (editing buttons, privacy, troubleshooting): `docs/BIO-LINKS.md` in the aurion-desk repository |
 | `thank-you.html`, `404.html` | Utility pages (noindex). `404.html` uses `<base href="/">` so it renders at any depth |
 | `privacy.html` | Privacy notice (POPIA): what the site, website chat and WhatsApp collect, the processors, retention and rights. Linked from the footer and the chat widget |
 | `test-chat.html` | Hidden copy of the homepage for testing the chat widget: noindex, nofollow, not in the sitemap or any menu, linked from nowhere. It always loads the widget, even when `CHAT_LIVE` is off |
@@ -85,6 +86,19 @@ Prices in the enquiry form live in the `OFFERS` and `PROJECT_COMMAND` objects in
 script at the bottom of `index.html`. If prices change, update them there, in the pricing
 cards on `index.html`, `ai-systems.html` and `project-command.html`, in the BeeLevel page,
 in the JSON-LD, and in the assistant's `knowledge/prices.json` (see below).
+
+### Copy to Aurion Desk (branch desk-forms)
+
+All three forms also send a background copy to Aurion Desk at
+`https://desk.aurioncreative.com/api/ingest/form` through `assets/js/desk-ingest.js`.
+Formspree stays the primary destination: the page waits only for Formspree, so if Desk is
+down the visitor sees nothing different and the lead is still in Formspree.
+
+- Each form has an unticked box: "Aurion may contact me about this enquiry." Desk records
+  consent only when it is ticked, together with that exact wording.
+- `form_id` tells Desk which form it was: `homepage`, `pricing` or `contact`.
+- Desk only accepts posts from `https://aurioncreative.com` and `https://www.aurioncreative.com`.
+- `test-chat.html` is unchanged and does not send to Desk.
 
 ---
 
