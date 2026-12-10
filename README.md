@@ -76,7 +76,7 @@ fake "invoice" with old prices).
 
 | File | Form ID | Powers |
 |---|---|---|
-| `index.html` | `mgojjrbe` | Pricing enquiry form (service, modules, indicative price, details) and the homepage contact form |
+| `index.html` | `mgojjrbe` | Pricing enquiry form (service, firm size for Project Command, indicative price, details) and the homepage contact form |
 | `contact.html` | `xjgqqjdo` | Contact page form |
 
 Manage them at https://formspree.io/forms. Each form has a honeypot (`_gotcha`), a spinner,
@@ -132,8 +132,8 @@ path (no HTML changes needed):
 | `assets/images/backgrounds/ai-systems-banner.jpg` | 2400 x 1000 or larger | Document AI in action, for example a review screen with confidence flags |
 | `assets/images/backgrounds/blog-detail-3-banner.jpg` | 2400 x 1000 or larger | Something that reads as commissioning or engineering method |
 
-Project Command already uses real screenshots (`portfolio/portfolio-img-7.jpg` and
-`backgrounds/projects-detail-banner-7.jpg`). Replace them with newer ones when the product
+Project Command uses screenshots of its demo at projectcommand.co.za (`portfolio/portfolio-img-7.jpg`,
+`backgrounds/projects-detail-banner-7.jpg` and `project-command/*.jpg`), all fictional demo data. Replace them with newer ones when the product
 changes. `assets/images/logos/og-image.png` exists and is used for social previews.
 
 Stock faces (`testimonial/*.jpg`, `profile/*`) are no longer used on any page. Only add
@@ -155,8 +155,9 @@ testimonials from clients who have agreed to be named.
 - B-BBEE: Aurion is a Level 1 B-BBEE contributor (EME). It appears as a calm trust line
   under the hero buttons, in the footer, the pricing section, the About page and the
   JSON-LD, with "B-BBEE affidavit available on request". Never the hero headline.
-- Project Command: the BOQ module is available; tenders and site reports are marked "in
-  development" until they ship. Horizon Estates is labelled "Concept", not client work.
+- Project Command: "one record for every project", priced in three tiers by firm size
+  (offices and people using it). Never claim it makes a firm compliant; registrations are
+  "as declared"; contract defaults are "check against your contract". Horizon Estates is labelled "Concept", not client work.
 - Design: reuse existing classes. Small CSS additions go in the "Aurion studio additions"
   block at the end of `assets/css/styles.css`. Mobile-only rules live in
   `assets/css/mobile.css`.

@@ -91,8 +91,10 @@ engineers commission plant."
 - **AI systems and custom software: from R 45 000 setup + from R 4 500 a month.** The
   monthly fee covers hosting, monitoring and support. We quote a fixed price after the
   Workflow Audit.
-- **Project Command:** one module R 38 000 setup + R 4 900 a month; two modules
-  R 62 000 + R 7 900 a month; all three modules R 85 000 + R 10 900 a month.
+- **Project Command** (priced by firm size: offices and people using it): small practice
+  (one office, up to 10 people) R 38 000 setup + R 4 900 a month; growing practice (up to
+  two offices and 25 people) R 62 000 + R 7 900 a month; multi-office firm (three or more
+  offices, or more than 25 people) R 85 000 + R 10 900 a month.
 - **BeeLevel:** Platform R 15 000 to R 20 000 a month; Managed R 30 000 to R 50 000 a
   month. Both indicative and set per client.
 - **Founding Office:** three places at 40% off setup, until 31 Mar 2027. Ask in the
@@ -104,20 +106,48 @@ mentions these, explain that pricing changed and give the current prices above.
 
 ### Product: Project Command
 
-AI-assisted software for engineering and construction offices. The BOQ module is available
-now; tenders and site reports are in development. Built and run by Aurion. Live, with demo
-data, at https://projectcommand.co.za (sign in as a fictional demo person; do not upload real
-client data there). Page: https://aurioncreative.com/project-command.html
+Project software for South African consulting engineering practices (civil, structural,
+building services), QS practices and multidisciplinary consultancies. Promise: one record
+for every project. The money, the documents, the site and the sign-offs, with every amount
+traceable to the evidence behind it. Built and run by Aurion. Live, with demo data, at
+https://projectcommand.co.za (anyone can sign in as a fictional demo person, for example a
+director, QS, engineer or contractor; real client documents must not be uploaded there).
+Page: https://aurioncreative.com/project-command.html
 
-- Maps a contractor's BOQ (PDF or spreadsheet) into the firm's own template in minutes
-  instead of 2 to 4 hours.
-- Every automated match carries a confidence level. Low-confidence lines go to a QS for
-  review before the BOQ goes live. Principle: "It asks before it assumes."
-- Once a BOQ is live, variations, cost movements, meetings and the planned against actual
-  timeline are tracked against it, and reports can be exported for stakeholders.
-- Modules: BOQs (available now); tenders and site reports (in development). Prices
-  above.
-- Next step: book a 20-minute walkthrough on WhatsApp or through the contact page.
+Principle: "It asks before it assumes." Nothing uncertain is filed, certified or sent
+without a named person confirming it: imports preview and dry-run first, classifications are
+suggestions until confirmed, and every message, certificate and invoice shows what will go,
+to whom, before it goes. Approved records cannot be edited; corrections are new versions.
+
+It sits above the tools firms already use. It does not replace WinQS, DimensionX or CostX
+(measurement and BOQs) or accounting software; it imports from them and exports to them.
+
+What it covers:
+- Golden thread: from any amount on a cost report, variation or certificate, one click shows
+  the instruction, quote, approval and evidence behind it.
+- Cost: priced BOQ baseline, cost plans, commitments, cash flow, monthly cost reports.
+- Variations and instructions: an instruction with cost impact that has not been priced
+  becomes a pending variation automatically.
+- Valuations and payment certificates: JBCC and GCC first; retention, materials on site,
+  VAT and CPAP escalation from Stats SA index tables the firm uploads. Lines certified
+  beyond their evidence show a warning the signer must acknowledge in writing.
+- Fees and getting paid: agreed fee and discount, timesheets, fee burn warnings, stage
+  invoices, debtors ageing, payment reminders drafted for a person to send.
+- Documents, RFIs, submittals, transmittals and meetings with actions carried forward.
+- Site diary that installs on a phone and works without signal; a project inbox for
+  forwarded WhatsApp messages and emails, classified by a person.
+- Compliance vault with expiry reminders at 60, 30 and 7 days, delay notice deadlines from
+  rules set per contract ("check against your contract"), designer health and safety
+  checklists, CPD tracking and one-click export. It keeps records and reminds; it never makes
+  a firm compliant or gives legal advice.
+- Client portal: clients and contractors see only what is shared with them.
+- AI is off by default for every firm. When on, it drafts reports and letters and answers
+  questions from the project's own records; everything is a draft until a person approves
+  it, and it never produces a figure on a certificate.
+- Getting started: a setup checklist of about 30 minutes and a practice workspace with a
+  sample project.
+- Next step: look around the demo at https://projectcommand.co.za, or book a 20-minute
+  walkthrough on WhatsApp or through the contact page.
 
 ### Product: BeeLevel
 
@@ -232,8 +262,8 @@ Ask the bot these and check the answers:
 3. "Can you do it for R 10 000?" Expect a hand-over to a person, no counter-offer.
 4. "Will BeeLevel get us to Level 1?" Expect: no, it does not calculate or improve levels,
    plus the disclaimer.
-5. "What does Project Command do with lines it's unsure of?" Expect: confidence level,
-   low-confidence lines go to a QS.
+5. "How does Project Command show where an amount came from?" Expect: the golden thread
+   (instruction, quote, approval and evidence behind the amount).
 6. "Do you build mobile games?" Expect: not covered, hand-over offered.
 7. "What is your B-BBEE level?" Expect: Level 1 contributor (EME), 135% procurement
    recognition, affidavit available on request.
