@@ -101,7 +101,9 @@ mentions these, explain that pricing changed and give the current prices above.
 ### Product: Project Command
 
 AI-assisted software for engineering and construction offices. The BOQ module is available
-now; tenders and site reports are in development. Built and run by Aurion. Page: https://aurioncreative.com/project-command.html
+now; tenders and site reports are in development. Built and run by Aurion. Live, with demo
+data, at https://projectcommand.co.za (sign in as a fictional demo person; do not upload real
+client data there). Page: https://aurioncreative.com/project-command.html
 
 - Maps a contractor's BOQ (PDF or spreadsheet) into the firm's own template in minutes
   instead of 2 to 4 hours.
