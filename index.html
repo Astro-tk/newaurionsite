@@ -126,7 +126,7 @@
       "publisher": {
         "@id": "https://aurioncreative.com/#business"
       },
-      "description": "AI-assisted BOQ automation for engineering and construction offices covering BOQs, with tenders and site reports in development. Every automated match carries a confidence level and low-confidence lines go to a QS for review.",
+      "description": "Project software for South African consulting engineers and QS practices: one record for every project, with cost, variations, payment certificates, fees, documents and a site diary, and every amount traceable to the evidence behind it.",
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "ZAR",
@@ -487,10 +487,10 @@
                       <p class="mb-0 text-dark">Built and run by Aurion</p>
                       <h3 class="mb-0 fs-10">Project Command</h3>
                       <p class="mb-0 fs-6 fw-bold text-dark">&ldquo;It asks before it assumes.&rdquo;</p>
-                      <p class="mb-0 text-dark">AI-assisted software for engineering and construction offices. The BOQ module is
-                        available now; tenders and site reports are in development. It maps a contractor's BOQ into your own template in minutes
-                        instead of 2 to 4 hours. Every match carries a confidence level, and low-confidence lines go to
-                        a QS for review. Live, with demo data, at projectcommand.co.za.</p>
+                      <p class="mb-0 text-dark">One record for every project, for consulting engineers and QS practices: cost,
+                        variations, payment certificates, fees, documents and the site diary. Every amount traces back
+                        to the evidence behind it, and nothing uncertain is filed or sent without a person confirming
+                        it. Live, with demo data, at projectcommand.co.za.</p>
                     </div>
                     <div class="position-relative z-1 d-flex flex-wrap align-items-center gap-4">
                       <a href="project-command.html" class="btn bg-white">
@@ -640,7 +640,7 @@
           
             <div class="portfolio d-flex flex-column gap-6">
               <div class="portfolio-img position-relative overflow-hidden">
-                <img src="assets/images/portfolio/portfolio-img-7.jpg" alt="Project Command screen mapping a contractor BOQ into a firm's own template" class="img-fluid w-100">
+                <img src="assets/images/portfolio/portfolio-img-7.jpg" alt="Project Command cost overview for a demo clinic extension: anticipated final cost, budget variance and the lines behind them" class="img-fluid w-100">
                 <div class="portfolio-overlay">
                   <a href="project-command.html" aria-label="Open Project Command"
                     class="position-absolute top-50 start-50 translate-middle bg-primary round-64 rounded-circle hstack justify-content-center">
@@ -965,13 +965,13 @@
         <h3 class="mb-0 fs-8 text-dark">Project Command</h3>
         <div class="d-flex flex-column gap-1">
         <p class="mb-0 text-dark fs-6 fw-bold">From <span class="text-nowrap">R 38 000</span> setup</p>
-        <p class="mb-0 ">One module: <span class="text-nowrap">R 38 000</span> + <span class="text-nowrap">R 4 900</span> a month</p>
-        <p class="mb-0 ">Two modules: <span class="text-nowrap">R 62 000</span> + <span class="text-nowrap">R 7 900</span> a month</p>
-        <p class="mb-0 ">All three: <span class="text-nowrap">R 85 000</span> + <span class="text-nowrap">R 10 900</span> a month</p>
+        <p class="mb-0 ">Small practice: <span class="text-nowrap">R 38 000</span> + <span class="text-nowrap">R 4 900</span> a month</p>
+        <p class="mb-0 ">Growing practice: <span class="text-nowrap">R 62 000</span> + <span class="text-nowrap">R 7 900</span> a month</p>
+        <p class="mb-0 ">Multi-office firm: <span class="text-nowrap">R 85 000</span> + <span class="text-nowrap">R 10 900</span> a month</p>
         </div>
-        <p class="mb-0 ">BOQs available now. Tenders and site reports in development.</p>
+        <p class="mb-0 ">One record for every project. Priced by firm size: offices and people using it.</p>
         <a href="#enquiry" class="btn mt-auto align-self-start" data-pick="command">
-              <span class="btn-text">Price my modules</span>
+              <span class="btn-text">Price my firm</span>
               <iconify-icon icon="lucide:arrow-up-right"
                 class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
             </a>
@@ -1055,11 +1055,11 @@
                         </select>
                       </div>
                       <div class="col-md-6 d-none" id="moduleWrapper">
-                        <label for="moduleSelect" class="visually-hidden">How many modules?</label>
-                        <select id="moduleSelect" name="modules" class="form-control border-bottom border-dark">
-                          <option value="1">One module (BOQs)</option>
-                          <option value="2">Two modules (BOQs plus one in development)</option>
-                          <option value="3">All three modules (two in development)</option>
+                        <label for="moduleSelect" class="visually-hidden">Firm size</label>
+                        <select id="moduleSelect" name="firm_size" class="form-control border-bottom border-dark">
+                          <option value="1">Small practice (one office, up to 10 people)</option>
+                          <option value="2">Growing practice (up to two offices and 25 people)</option>
+                          <option value="3">Multi-office firm (three or more offices, or more than 25 people)</option>
                         </select>
                       </div>
                       <div class="col-12">
@@ -1734,7 +1734,7 @@
         name: quoteForm.elements["name"].value,
         email: quoteForm.elements["email"].value,
         service: offer.label,
-        modules: isCommand ? moduleSelect.options[moduleSelect.selectedIndex].text : "n/a",
+        firm_size: isCommand ? moduleSelect.options[moduleSelect.selectedIndex].text : "n/a",
         indicative_price: currentPriceText(),
         details: quoteForm.elements["details"].value,
         consent: quoteForm.elements["consent"].checked ? "yes" : "no"
