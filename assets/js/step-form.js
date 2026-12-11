@@ -2,8 +2,12 @@
   One question at a time.
 
   Any <form data-step-form> shows its [data-step] blocks one by one, with a progress bar,
-  Next and Back. Enter moves on (Ctrl or Cmd + Enter in a message box). A step marked
-  data-auto-advance moves on as soon as an option is picked.
+  Next and Back. Enter moves on (Ctrl or Cmd + Enter in a message box).
+
+  - data-auto-advance: the step moves on as soon as an option is picked.
+  - data-show-if="name=value": the step only appears when that answer is chosen (for
+    example the firm size question, only for Project Command). Skipped steps are disabled,
+    so nothing in them is checked or sent.
 
   "Where can we contact you?" is one field ([data-contact-field]) that takes an email
   address or a phone number. As the visitor types, it fills the form's hidden "email" or
@@ -19,15 +23,11 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function digits(value) {
-    return value.replace(/\D/g, "");
-  }
-
   /** "email", "phone" or "" for whatever the visitor typed. */
   function contactKind(value) {
     var v = value.trim();
     if (EMAIL_RE.test(v)) return "email";
-    var d = digits(v);
+    var d = v.replace(/\D/g, "");
     if (/^[+\d][\d\s().-]*$/.test(v) && d.length >= 9 && d.length <= 15) return "phone";
     return "";
   }
@@ -48,19 +48,44 @@
     var phoneOut = form.querySelector('input[type="hidden"][name="phone"]');
     var hint = form.querySelector("[data-contact-hint]");
     var summary = form.querySelector("[data-contact-summary]");
-    var current = 0;
+    var current = steps[0];
 
     form.classList.add("is-stepped");
 
-    function fields(step) {
+    function inputs(step) {
       return [].slice.call(step.querySelectorAll("input, select, textarea")).filter(function (el) {
-        return el.type !== "hidden" && !el.disabled;
+        return el.type !== "hidden";
       });
+    }
+
+    function fields(step) {
+      return inputs(step).filter(function (el) { return !el.disabled; });
     }
 
     function question(step) {
       var q = step.querySelector(".form-step-question");
       return q ? q.textContent.trim() : "";
+    }
+
+    // ---- conditional steps ----
+    function applies(step) {
+      var rule = step.getAttribute("data-show-if");
+      if (!rule) return true;
+      var parts = rule.split("=");
+      var el = form.elements[parts[0]];
+      return !!el && el.value === parts[1];
+    }
+
+    function active() {
+      return steps.filter(applies);
+    }
+
+    function refreshConditions() {
+      steps.forEach(function (step) {
+        if (!step.hasAttribute("data-show-if")) return;
+        var on = applies(step);
+        inputs(step).forEach(function (el) { el.disabled = !on; });
+      });
     }
 
     // ---- the email-or-phone field ----
@@ -95,35 +120,34 @@
     }
 
     // ---- showing a step ----
-    function show(index, moveFocus) {
-      current = Math.max(0, Math.min(index, steps.length - 1));
-      steps.forEach(function (step, i) {
-        var on = i === current;
-        step.hidden = !on;
-        step.classList.toggle("is-current", on);
-        if (on && !reduceMotion) {
-          step.classList.remove("step-in");
-          void step.offsetWidth; // restart the animation
-          step.classList.add("step-in");
+    function show(step, moveFocus) {
+      var list = active();
+      if (list.indexOf(step) < 0) step = list[0];
+      var changed = step !== current || !step.classList.contains("is-current");
+      current = step;
+      var pos = list.indexOf(step);
+      var last = pos === list.length - 1;
+      steps.forEach(function (s) {
+        var on = s === step;
+        s.hidden = !on;
+        s.classList.toggle("is-current", on);
+        if (on && changed && !reduceMotion) {
+          s.classList.remove("step-in");
+          void s.offsetWidth; // restart the animation
+          s.classList.add("step-in");
         }
       });
-      var last = current === steps.length - 1;
-      if (bar) bar.style.width = Math.round(((current + 1) / steps.length) * 100) + "%";
-      if (count) count.textContent = "Step " + (current + 1) + " of " + steps.length;
-      if (back) back.hidden = current === 0;
+      if (bar) bar.style.width = Math.round(((pos + 1) / list.length) * 100) + "%";
+      if (count) count.textContent = "Step " + (pos + 1) + " of " + list.length;
+      if (back) back.hidden = pos === 0;
       if (next) next.hidden = last;
       if (nav) nav.classList.toggle("is-last", last);
-      if (live) live.textContent = "Step " + (current + 1) + " of " + steps.length + ". " + question(steps[current]);
+      if (live) live.textContent = "Step " + (pos + 1) + " of " + list.length + ". " + question(step);
+      form.dispatchEvent(new CustomEvent("stepchange", { detail: { step: step, position: pos + 1, total: list.length } }));
       if (moveFocus) {
-        var target = fields(steps[current])[0] || steps[current].querySelector("button");
-        if (target) {
-          // Radios: focus the chosen option, or the first one.
-          if (target.type === "radio") {
-            var chosen = steps[current].querySelector("input[type=radio]:checked");
-            target = chosen || target;
-          }
-          target.focus({ preventScroll: true });
-        }
+        var target = fields(step)[0] || step.querySelector("button");
+        if (target && target.type === "radio") target = step.querySelector("input[type=radio]:checked") || target;
+        if (target) target.focus({ preventScroll: true });
         var top = form.getBoundingClientRect().top;
         if (top < 80 || top > window.innerHeight * 0.6) {
           form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -143,22 +167,32 @@
       return true;
     }
 
-    function goNext() {
-      if (!stepIsValid(steps[current], true)) return;
-      show(current + 1, true);
+    function move(by) {
+      refreshConditions();
+      var list = active();
+      var pos = list.indexOf(current);
+      if (by > 0 && !stepIsValid(current, true)) return;
+      var target = list[Math.max(0, Math.min(list.length - 1, pos + by))];
+      if (target) show(target, true);
     }
 
-    if (next) next.addEventListener("click", goNext);
+    if (next) next.addEventListener("click", function () { move(1); });
     backs.forEach(function (b) {
-      b.addEventListener("click", function () { show(current - 1, true); });
+      b.addEventListener("click", function () { move(-1); });
+    });
+
+    // Answers can switch conditional steps on or off.
+    form.addEventListener("change", function () {
+      refreshConditions();
+      show(current, false);
     });
 
     // Picking an option on an auto-advance step moves straight on.
     steps.forEach(function (step) {
       if (!step.hasAttribute("data-auto-advance")) return;
       step.addEventListener("change", function (e) {
-        if (e.target.type !== "radio" || step !== steps[current]) return;
-        setTimeout(goNext, reduceMotion ? 0 : 180);
+        if (e.target.type !== "radio" || step !== current) return;
+        setTimeout(function () { move(1); }, reduceMotion ? 0 : 180);
       });
     });
 
@@ -166,23 +200,43 @@
     form.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" || e.isComposing) return;
       var t = e.target;
-      var last = current === steps.length - 1;
+      var list = active();
+      var last = list.indexOf(current) === list.length - 1;
       if (t.tagName === "TEXTAREA" && !(e.ctrlKey || e.metaKey)) return; // new line
-      if (t.tagName === "BUTTON" || (t.type === "checkbox")) return;
+      if (t.tagName === "BUTTON" || t.tagName === "A" || t.type === "checkbox") return;
       if (last && t.tagName !== "TEXTAREA") return; // let the last step submit normally
       e.preventDefault();
-      if (last) { form.requestSubmit ? form.requestSubmit() : form.querySelector("[type=submit]").click(); return; }
-      goNext();
+      if (last) {
+        if (form.requestSubmit) form.requestSubmit();
+        else form.querySelector("[type=submit]").click();
+        return;
+      }
+      move(1);
     });
 
     // If the browser still finds a problem on submit, take the visitor to that step.
     form.addEventListener("invalid", function (e) {
       for (var i = 0; i < steps.length; i++) {
-        if (steps[i].contains(e.target) && i !== current) { show(i, false); break; }
+        if (steps[i].contains(e.target) && steps[i] !== current) { show(steps[i], false); break; }
       }
     }, true);
 
-    show(0, false);
+    // Pages can jump to the first unanswered question (for example after a pricing card
+    // preselects an option).
+    form.aurionSteps = {
+      firstOpen: function () {
+        refreshConditions();
+        var list = active();
+        for (var i = 0; i < list.length; i++) {
+          if (!stepIsValid(list[i], false)) { show(list[i], true); return; }
+        }
+        show(list[list.length - 1], true);
+      },
+      reset: function () { refreshConditions(); show(active()[0], false); syncContact(); }
+    };
+
+    refreshConditions();
+    show(steps[0], false);
   }
 
   function init() {
