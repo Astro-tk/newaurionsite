@@ -524,7 +524,7 @@
           
             <div class="portfolio d-flex flex-column gap-6">
               <div class="portfolio-img position-relative overflow-hidden">
-                <img src="assets/images/portfolio/portfolio-img-7.jpg" alt="Project Command cost overview for a demo clinic extension: anticipated final cost, budget variance and the lines behind them" class="img-fluid w-100">
+                <img src="assets/images/portfolio/project-command-logo.png" alt="Project Command logo: an amber PC mark on charcoal, with the line One record for every project" class="img-fluid w-100">
                 <div class="portfolio-overlay">
                   <a href="project-command.html" aria-label="Open Project Command"
                     class="position-absolute top-50 start-50 translate-middle bg-primary round-64 rounded-circle hstack justify-content-center">
@@ -546,7 +546,7 @@
           
             <div class="portfolio d-flex flex-column gap-6">
               <div class="portfolio-img position-relative overflow-hidden">
-                <img src="assets/images/portfolio/beelevel.jpg" alt="BeeLevel, ESD programme records kept ready for verification (placeholder image)" class="img-fluid w-100">
+                <img src="assets/images/portfolio/beelevel-logo.png" alt="BeeLevel logo: a gold and charcoal geometric bee, with the line Verifiers decide the points. You bring the proof." class="img-fluid w-100">
                 <div class="portfolio-overlay">
                   <a href="beelevel.html" aria-label="Open BeeLevel"
                     class="position-absolute top-50 start-50 translate-middle bg-primary round-64 rounded-circle hstack justify-content-center">
@@ -913,65 +913,93 @@
                       Workflow Audit.</p>
                   </div>
 
-                  <form id="quoteForm" class="d-flex flex-column gap-6" novalidate>
+                  <form id="quoteForm" class="step-form d-flex flex-column gap-6" data-step-form novalidate>
                     <!-- Honeypot (spam protection) -->
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                    <div class="row g-4">
-                      <div class="col-md-6">
-                        <label for="quoteName" class="visually-hidden">Your name</label>
-                        <input type="text" id="quoteName" name="name" class="form-control border-bottom border-dark" placeholder="Your name" required>
+                    <!-- Filled from "Where can we contact you?" by step-form.js; the unused one is not sent -->
+                    <input type="hidden" name="email" disabled>
+                    <input type="hidden" name="phone" disabled>
+                    <div class="step-form-progress" aria-hidden="true">
+                      <span class="step-form-bar"><i></i></span><span class="step-form-count"></span>
+                    </div>
+                    <p class="step-form-live visually-hidden" aria-live="polite"></p>
+
+                    <div class="form-step" data-step data-auto-advance>
+                      <p class="form-step-question" id="quoteServiceQ">What do you need?</p>
+                      <div class="choice-list" role="radiogroup" aria-labelledby="quoteServiceQ">
+                        <label class="choice"><input type="radio" name="service" value="audit" required><span>Workflow Audit</span></label>
+                        <label class="choice"><input type="radio" name="service" value="assistant" required><span>AI Website Assistant</span></label>
+                        <label class="choice"><input type="radio" name="service" value="desk" required><span>AI Enquiry Desk</span></label>
+                        <label class="choice"><input type="radio" name="service" value="custom" required><span>AI systems and custom software</span></label>
+                        <label class="choice"><input type="radio" name="service" value="command" required><span>Project Command</span></label>
+                        <label class="choice"><input type="radio" name="service" value="beelevel" required><span>BeeLevel</span></label>
+                        <label class="choice"><input type="radio" name="service" value="unsure" required><span>Not sure yet</span></label>
                       </div>
-                      <div class="col-md-6">
-                        <label for="quoteEmail" class="visually-hidden">Your email</label>
-                        <input type="email" id="quoteEmail" name="email" class="form-control border-bottom border-dark" placeholder="Your email" required>
+                    </div>
+                    <div class="form-step" data-step data-auto-advance data-show-if="service=command">
+                      <p class="form-step-question" id="quoteSizeQ">How big is your firm?</p>
+                      <div class="choice-list" role="radiogroup" aria-labelledby="quoteSizeQ">
+                        <label class="choice"><input type="radio" name="firm_size" value="1" required><span>Small practice (one office, up to 10 people)</span></label>
+                        <label class="choice"><input type="radio" name="firm_size" value="2" required><span>Growing practice (up to two offices and 25 people)</span></label>
+                        <label class="choice"><input type="radio" name="firm_size" value="3" required><span>Multi-office firm (three or more offices, or more than 25 people)</span></label>
                       </div>
-                      <div class="col-md-6">
-                        <label for="serviceSelect" class="visually-hidden">What do you need?</label>
-                        <select id="serviceSelect" name="service" class="form-control border-bottom border-dark" required>
-                          <option value="">What do you need?</option>
-                          <option value="audit">Workflow Audit</option>
-                          <option value="assistant">AI Website Assistant</option>
-                          <option value="desk">AI Enquiry Desk</option>
-                          <option value="custom">AI systems and custom software</option>
-                          <option value="command">Project Command</option>
-                          <option value="beelevel">BeeLevel</option>
-                          <option value="unsure">Not sure yet</option>
-                        </select>
+                      <p class="form-step-hint">Counted by offices and the people in your firm who would use it.</p>
+                    </div>
+                    <div class="form-step" data-step>
+                      <label for="quoteName" class="form-step-question">What's your name?</label>
+                      <input type="text" id="quoteName" name="name" class="form-control border-bottom border-dark"
+                        placeholder="Your name" autocomplete="name" maxlength="120" required>
+                    </div>
+                    <div class="form-step" data-step>
+                      <label for="quoteWhere" class="form-step-question">Where can we contact you?</label>
+                      <input type="text" id="quoteWhere" name="contact" data-contact-field
+                        class="form-control border-bottom border-dark" placeholder="Email address or phone number"
+                        autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required
+                        aria-describedby="quoteWhereHint">
+                      <p id="quoteWhereHint" class="form-step-hint" data-contact-hint>An email address or a phone number, whichever suits you.</p>
+                    </div>
+                    <div class="form-step" data-step>
+                      <label for="quoteDetails" class="form-step-question">Tell us about the work</label>
+                      <textarea id="quoteDetails" name="details" class="form-control border-bottom border-dark" rows="4" maxlength="5000"
+                        placeholder="The work you want to take off your team, rough volumes, and any deadline" required></textarea>
+                    </div>
+                    <div class="form-step" data-step>
+                      <p class="form-step-question">Ready to send.</p>
+                      <p class="fs-5 mb-3" data-contact-summary></p>
+                      <p class="mb-5"><span class="fw-bold">Indicative price:</span>
+                        <span id="totalPrice" data-indicative-price aria-live="polite">choose an option to see a starting price.</span></p>
+                      <div class="form-check mb-6">
+                        <input class="form-check-input" type="checkbox" id="quoteConsent" name="consent" value="yes">
+                        <label class="form-check-label" for="quoteConsent">Aurion may contact me about this enquiry.</label>
                       </div>
-                      <div class="col-md-6 d-none" id="moduleWrapper">
-                        <label for="moduleSelect" class="visually-hidden">Firm size</label>
-                        <select id="moduleSelect" name="firm_size" class="form-control border-bottom border-dark">
-                          <option value="1">Small practice (one office, up to 10 people)</option>
-                          <option value="2">Growing practice (up to two offices and 25 people)</option>
-                          <option value="3">Multi-office firm (three or more offices, or more than 25 people)</option>
-                        </select>
-                      </div>
-                      <div class="col-12">
-                        <label for="quoteDetails" class="visually-hidden">Details</label>
-                        <textarea id="quoteDetails" name="details" class="form-control border-bottom border-dark" rows="5"
-                          placeholder="The work you want to take off your team, rough volumes, and any deadline" required></textarea>
-                      </div>
-                      <div class="col-12">
-                        <p class="mb-0 fw-bold fs-5">Indicative pricing:
-                          <span id="totalPrice" class="fw-normal" aria-live="polite">choose an option to see a starting price.</span></p>
+                      <div class="d-flex flex-wrap align-items-center gap-4">
+                        <button type="submit" class="btn justify-content-center">
+                          <span class="btn-text">Send enquiry</span>
+                          <iconify-icon icon="lucide:arrow-up-right"
+                            class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
+                        </button>
+                        <button type="button" class="step-form-back"><iconify-icon icon="lucide:arrow-left"></iconify-icon>Back</button>
                       </div>
                     </div>
 
-                    <button type="submit" class="btn w-100 justify-content-center">
-                      <span class="btn-text">Send enquiry</span>
-                      <iconify-icon icon="lucide:arrow-up-right"
-                class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
-                    </button>
+                    <div class="step-form-nav">
+                      <button type="button" class="btn step-form-next">
+                        <span class="btn-text">Next</span>
+                        <iconify-icon icon="lucide:arrow-right"
+                          class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
+                      </button>
+                      <button type="button" class="step-form-back" hidden><iconify-icon icon="lucide:arrow-left"></iconify-icon>Back</button>
+                      <span class="step-form-enter d-none d-md-inline">or press Enter</span>
+                    </div>
 
                     <p id="quoteFormError" class="text-danger mb-0 d-none" role="alert">
-                      Sorry, we couldn't send your enquiry. Please check the fields and try again, or message us on
-                      WhatsApp using the link below.
+                      Sorry, we couldn't send your enquiry. Please try again, or message us on WhatsApp using the link below.
                     </p>
                     <a href="https://wa.me/27655465919?text=Hi%20Aurion%20Creative%2C%20I%27d%20like%20to%20ask%20about%20pricing"
-                    target="_blank" rel="noopener" class="hstack gap-2 fw-bold text-dark">
-                    <iconify-icon icon="mdi:whatsapp" class="fs-6"></iconify-icon>
-                    Prefer WhatsApp? Message us directly
-                  </a>
+                      target="_blank" rel="noopener" class="hstack gap-2 fw-bold text-dark">
+                      <iconify-icon icon="mdi:whatsapp" class="fs-6"></iconify-icon>
+                      Prefer WhatsApp? Message us directly
+                    </a>
                   </form>
 
                   <!-- Success message (shown after the form is hidden) -->
@@ -1576,29 +1604,37 @@
   });
 
   const quoteForm      = document.getElementById("quoteForm");
-  const serviceSelect  = document.getElementById("serviceSelect");
-  const moduleWrapper  = document.getElementById("moduleWrapper");
-  const moduleSelect   = document.getElementById("moduleSelect");
-  const totalPriceEl   = document.getElementById("totalPrice");
+  // The enquiry form asks one question at a time (assets/js/step-form.js). "service" and
+  // "firm_size" are radio groups; firm size only applies to Project Command.
+  const chosenService  = () => quoteForm.elements["service"].value || "";
+  const chosenSize     = () => Number(quoteForm.elements["firm_size"].value || 1);
+  const chosenSizeText = () => {
+    const picked = quoteForm.querySelector('input[name="firm_size"]:checked');
+    return picked ? picked.parentElement.textContent.trim() : "Not given";
+  };
 
   function currentPriceText() {
-    const offer = OFFERS[serviceSelect.value];
-    return offer ? offer.price(Number(moduleSelect.value)) : DEFAULT_PRICE_TEXT;
+    const offer = OFFERS[chosenService()];
+    return offer ? offer.price(chosenSize()) : DEFAULT_PRICE_TEXT;
   }
 
   function updatePricing() {
-    moduleWrapper.classList.toggle("d-none", serviceSelect.value !== "command");
-    totalPriceEl.textContent = currentPriceText();
+    const text = currentPriceText();
+    // On screen, keep each amount on one line ("R 7 900", not "R 7 / 900").
+    const shown = text.replace(/R \d{1,3}(?: \d{3})*/g, (amount) => amount.replace(/ /g, "\u00a0"));
+    quoteForm.querySelectorAll("[data-indicative-price]").forEach((el) => { el.textContent = shown; });
   }
 
-  serviceSelect.addEventListener("change", updatePricing);
-  moduleSelect.addEventListener("change", updatePricing);
+  quoteForm.addEventListener("change", updatePricing);
 
   // Pricing card buttons preselect the matching option in the form.
   document.querySelectorAll("[data-pick]").forEach((link) => {
     link.addEventListener("click", () => {
-      serviceSelect.value = link.dataset.pick;
+      const option = quoteForm.querySelector('input[name="service"][value="' + link.dataset.pick + '"]');
+      if (option) option.checked = true;
       updatePricing();
+      // Skip straight to the first question still to answer.
+      if (quoteForm.aurionSteps) quoteForm.aurionSteps.firstOpen();
     });
   });
 
@@ -1617,8 +1653,10 @@
       return;
     }
 
-    const offer = OFFERS[serviceSelect.value];
-    const isCommand = serviceSelect.value === "command";
+    const offer = OFFERS[chosenService()];
+    const isCommand = chosenService() === "command";
+    const email = quoteForm.elements["email"].disabled ? "" : quoteForm.elements["email"].value;
+    const phone = quoteForm.elements["phone"].disabled ? "" : quoteForm.elements["phone"].value;
     const quoteBtnIconHTML = quoteBtn.querySelector(".btn-icon").outerHTML;
     quoteError.classList.add("d-none");
     quoteBtn.disabled = true;
@@ -1627,20 +1665,23 @@
     fetch("https://formspree.io/f/" + FORMSPREE_FORM_ID, {
       method: "POST",
       headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(Object.assign({
         _subject: "New pricing enquiry from aurioncreative.com: " + offer.label,
-        name: quoteForm.elements["name"].value,
-        email: quoteForm.elements["email"].value,
+        name: quoteForm.elements["name"].value
+      }, email ? { email: email } : {}, phone ? { phone: phone } : {}, {
+        contact: quoteForm.elements["contact"].value,
         service: offer.label,
-        firm_size: isCommand ? moduleSelect.options[moduleSelect.selectedIndex].text : "n/a",
+        firm_size: isCommand ? chosenSizeText() : "n/a",
         indicative_price: currentPriceText(),
-        details: quoteForm.elements["details"].value
-      })
+        details: quoteForm.elements["details"].value,
+        consent: quoteForm.elements["consent"].checked ? "yes" : "no"
+      }))
     })
       .then((response) => {
         if (!response.ok) throw new Error("Formspree returned " + response.status);
         quoteForm.reset();
         updatePricing();
+        if (quoteForm.aurionSteps) quoteForm.aurionSteps.reset();
         quoteForm.classList.add("d-none");
         quoteSuccess.classList.remove("d-none");
       })
