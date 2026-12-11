@@ -78,6 +78,12 @@ fake "invoice" with old prices).
 | `index.html` | `mgojjrbe` | Pricing enquiry form (service, firm size for Project Command, indicative price, details) and the homepage contact form |
 | `contact.html` | `xjgqqjdo` | Contact page form |
 
+The contact page form and the homepage contact form ask one question at a time
+(`assets/js/step-form.js`, styles at the end of `assets/css/styles.css`). "Where can we
+contact you?" takes an email address or a phone number and fills the hidden `email` or
+`phone` field, so Formspree and the Desk copy get the same fields as before; the raw answer
+is also sent as `contact`. Without JavaScript every question shows at once.
+
 Manage them at https://formspree.io/forms. Each form has a honeypot (`_gotcha`), a spinner,
 an error state and a WhatsApp fallback.
 
