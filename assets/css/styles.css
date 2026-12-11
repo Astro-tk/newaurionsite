@@ -16980,3 +16980,77 @@ section[id],
 @media (prefers-reduced-motion: reduce) {
   .aurion-chat-launcher, .aurion-chat-typing span { transition: none; animation: none; }
 }
+
+/* One-question-at-a-time contact forms (assets/js/step-form.js). Without JavaScript the
+   form shows every question at once, so these rules only style the stepped version. */
+.step-form-progress { display: none; }
+.step-form.is-stepped .step-form-progress { display: flex; align-items: center; gap: 16px; }
+.step-form-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(31, 42, 46, 0.12);
+  overflow: hidden;
+}
+.step-form-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #C1FF72;
+  transition: width 0.3s ease;
+}
+.step-form-count { font-size: 14px; color: rgba(31, 42, 46, 0.7); white-space: nowrap; }
+.form-step-question {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1F2A2E;
+}
+.form-step-hint { margin: 10px 0 0; font-size: 14px; color: rgba(31, 42, 46, 0.7); }
+.step-form .form-step .form-control { font-size: 18px; }
+.step-form-nav { display: none; }
+.step-form.is-stepped .step-form-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.step-form-nav.is-last { display: none !important; }
+.step-form-back {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  font-weight: 700;
+  color: #1F2A2E;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-form-back[hidden] { display: none; }
+.step-form-next[hidden] { display: none !important; }
+.step-form-enter { font-size: 13px; color: rgba(31, 42, 46, 0.6); }
+.step-form.is-stepped .form-step.step-in { animation: step-in 0.28s ease both; }
+@keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Answer chips for "What do you need?" */
+.choice-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { position: relative; margin: 0; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid rgba(31, 42, 46, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #1F2A2E;
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s;
+}
+.choice:hover span { border-color: #1F2A2E; }
+.choice input:checked + span { background: #C1FF72; border-color: #C1FF72; }
+.choice input:focus-visible + span { outline: 2px solid #1F2A2E; outline-offset: 2px; }
+@media (max-width: 575.98px) {
+  .form-step-question { font-size: 20px; }
+  .choice span { padding: 9px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-form-bar i { transition: none; }
+  .step-form.is-stepped .form-step.step-in { animation: none; }
+}

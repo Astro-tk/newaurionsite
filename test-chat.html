@@ -1362,32 +1362,62 @@
               </div>
             </div>
             <div class="col-xl-8">
-              <form id="homeContactForm" class="d-flex flex-column gap-7" data-aos="fade-up" data-aos-delay="200"
+              <form id="homeContactForm" class="step-form d-flex flex-column gap-6" data-step-form data-aos="fade-up" data-aos-delay="200"
                 data-aos-duration="1000">
                 <!-- Honeypot (spam protection) -->
                 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                 <!-- Email subject line for Formspree notifications -->
                 <input type="hidden" name="_subject" value="New message from the aurioncreative.com homepage">
-                <div>
-                  <label for="homeName" class="visually-hidden">Name</label>
+                <!-- Filled from "Where can we contact you?" by step-form.js; the unused one is not sent -->
+                <input type="hidden" name="email" disabled>
+                <input type="hidden" name="phone" disabled>
+                <div class="step-form-progress" aria-hidden="true">
+                  <span class="step-form-bar"><i></i></span><span class="step-form-count"></span>
+                </div>
+                <p class="step-form-live visually-hidden" aria-live="polite"></p>
+                <div class="form-step" data-step>
+                  <label for="homeName" class="form-step-question">What's your name?</label>
                   <input type="text" id="homeName" name="name" class="form-control border-bottom border-dark"
-                    placeholder="Name" required>
+                    placeholder="Your name" autocomplete="name" maxlength="120" required>
                 </div>
-                <div>
-                  <label for="homeEmail" class="visually-hidden">Email</label>
-                  <input type="email" id="homeEmail" name="email" class="form-control border-bottom border-dark"
-                    placeholder="Email" required>
+                <div class="form-step" data-step>
+                  <label for="homeWhere" class="form-step-question">Where can we contact you?</label>
+                  <input type="text" id="homeWhere" name="contact" data-contact-field
+                    class="form-control border-bottom border-dark" placeholder="Email address or phone number"
+                    autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required
+                    aria-describedby="homeWhereHint">
+                  <p id="homeWhereHint" class="form-step-hint" data-contact-hint>An email address or a phone number, whichever suits you.</p>
                 </div>
-                <div>
-                  <label for="homeMessage" class="visually-hidden">Message</label>
+                <div class="form-step" data-step>
+                  <label for="homeMessage" class="form-step-question">What would you like to ask or build?</label>
                   <textarea id="homeMessage" name="message" class="form-control border-bottom border-dark"
-                    placeholder="Tell us about the work, or ask us anything" rows="3" required></textarea>
+                    placeholder="Tell us about the work, or ask us anything" rows="3" maxlength="5000" required></textarea>
                 </div>
-                <button type="submit" class="btn w-100 justify-content-center">
-                  <span class="btn-text">Send message</span>
-                  <iconify-icon icon="lucide:arrow-up-right"
+                <div class="form-step" data-step>
+                  <p class="form-step-question">Ready to send.</p>
+                  <p class="fs-5 mb-5" data-contact-summary></p>
+                  <div class="form-check mb-6">
+                    <input class="form-check-input" type="checkbox" id="homeConsent" name="consent" value="yes">
+                    <label class="form-check-label" for="homeConsent">Aurion may contact me about this enquiry.</label>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-4">
+                    <button type="submit" class="btn justify-content-center">
+                      <span class="btn-text">Send message</span>
+                      <iconify-icon icon="lucide:arrow-up-right"
                 class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
-                </button>
+                    </button>
+                    <button type="button" class="step-form-back"><iconify-icon icon="lucide:arrow-left"></iconify-icon>Back</button>
+                  </div>
+                </div>
+                <div class="step-form-nav">
+                  <button type="button" class="btn step-form-next">
+                    <span class="btn-text">Next</span>
+                    <iconify-icon icon="lucide:arrow-right"
+                class="btn-icon bg-white text-dark round-52 rounded-circle hstack justify-content-center fs-7 shadow-sm"></iconify-icon>
+                  </button>
+                  <button type="button" class="step-form-back" hidden><iconify-icon icon="lucide:arrow-left"></iconify-icon>Back</button>
+                  <span class="step-form-enter d-none d-md-inline">or press Enter</span>
+                </div>
                 <p id="homeContactError" class="text-danger mb-0 d-none" role="alert">
                   Sorry, your message could not be sent. Please try again, or chat to us on WhatsApp.
                 </p>
@@ -1469,6 +1499,8 @@
   <script src="assets/js/custom.js"></script>
   <!-- Iconify (solar, lucide and mdi icons) -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+  <!-- One question at a time on the contact forms -->
+  <script src="assets/js/step-form.js"></script>
   <script>
   /* =====================================================================
      Pricing selector and enquiry form (Formspree only; EmailJS was removed)
