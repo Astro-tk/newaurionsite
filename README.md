@@ -78,7 +78,8 @@ fake "invoice" with old prices).
 | `index.html` | `mgojjrbe` | Pricing enquiry form (service, firm size for Project Command, indicative price, details) and the homepage contact form |
 | `contact.html` | `xjgqqjdo` | Contact page form |
 
-The contact page form and the homepage contact form ask one question at a time
+The contact page form, the homepage contact form and the homepage pricing enquiry form ask one
+question at a time
 (`assets/js/step-form.js`, styles at the end of `assets/css/styles.css`). "Where can we
 contact you?" takes an email address or a phone number and fills the hidden `email` or
 `phone` field, so Formspree and the Desk copy get the same fields as before; the raw answer
@@ -140,6 +141,8 @@ path (no HTML changes needed):
 | `assets/images/backgrounds/ai-systems-banner.jpg` | 2400 x 1000 or larger | Document AI in action, for example a review screen with confidence flags |
 | `assets/images/backgrounds/blog-detail-3-banner.jpg` | 2400 x 1000 or larger | Something that reads as commissioning or engineering method |
 
+On the homepage, Selected work shows the product logos (`portfolio/project-command-logo.png`,
+`portfolio/beelevel-logo.png`, rendered from the marks on projectcommand.co.za and beelevel.co.za).
 Project Command uses screenshots of its demo at projectcommand.co.za (`portfolio/portfolio-img-7.jpg`,
 `backgrounds/projects-detail-banner-7.jpg` and `project-command/*.jpg`), all fictional demo data. Replace them with newer ones when the product
 changes. `assets/images/logos/og-image.png` exists and is used for social previews.
